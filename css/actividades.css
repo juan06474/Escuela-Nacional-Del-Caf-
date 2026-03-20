@@ -1,0 +1,269 @@
+/* ==========================================================================
+   Base y reset
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #9e7a51;
+  color: #f0e6d2;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Header + Navegación 
+   ========================================================================== */
+header {
+    background-color: #2c1a0f;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1500px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 0 20px;
+}
+
+.logo {
+  height: clamp(42px, 10vw, 72px);
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* Para que el logo se vea blanco */
+}
+
+nav {
+  flex: 1 1 auto;                 /* Ocupa el espacio restante en escritorio */
+  display: flex;
+  justify-content: flex-end;      /* Alinea el menú a la derecha */
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;      /* Enlaces a la derecha */
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: clamp(1rem, 4vw, 1.2rem);
+  padding: 0.5rem 0;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+  color: #ffffff;
+  border-bottom: 2.5px solid #ffffff;
+}
+
+/* ==========================================================================
+   Estilos para móviles (≤600px): logo centrado, menú debajo centrado
+   ========================================================================== */
+@media (max-width: 600px) {
+  .header-container {
+    flex-direction: column;      /* Apila logo y menú */
+    align-items: center;         /* Centra horizontalmente */
+    justify-content: center;
+  }
+
+  nav {
+    flex: none;                  /* Anula el crecimiento en escritorio */
+    justify-content: center;
+    width: 100%;                 /* Ocupa todo el ancho para centrar el ul */
+  }
+
+  nav ul {
+    justify-content: center;     /* Centra los enlaces */
+    gap: 1rem 1.5rem;            /* Espacio entre enlaces (ajustable) */
+  }
+
+  nav a {
+    white-space: nowrap;         /* Evita que se rompan dentro de cada enlace */
+  }
+}
+
+/* ==========================================================================
+   Ajustes para tablets/escritorio (≥900px) solo para espaciado extra
+   ========================================================================== */
+@media (min-width: 900px) {
+  .header-container {
+    padding: 0 1.5rem;
+  }
+
+  nav ul {
+    gap: 2.5rem;
+  }
+
+  nav a {
+    font-size: 1.2rem;
+    padding: 0.4rem 0.7rem;
+  }
+}
+
+/* ==========================================================================
+   Orientación horizontal en móviles (pantallas ≤900px en landscape)
+   ========================================================================== */
+@media (max-width: 900px) and (orientation: landscape) {
+  header {
+    padding: 0.4rem 1rem;
+  }
+  .logo {
+    height: 50px;
+  }
+}
+
+/* ==========================================================================
+   Sección principal de actividades (Mobile First)
+   ========================================================================== */
+.actividades-section {
+  max-width: 1440px;
+  margin: 1.5rem 1rem;
+  padding: 2rem 1.2rem;
+  background: #3c2418;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.actividades-section h1 {
+  text-align: center;
+  font-size: clamp(2rem, 8vw, 3.6rem);
+  margin-bottom: 2rem;
+  color: #f4d8b0;
+  font-weight: 700;
+}
+
+.activity-item {
+  display: grid;
+  grid-template-columns: 1fr;   /* 1 columna en móvil */
+  gap: 2rem;
+  margin-bottom: 4rem;
+  align-items: center;
+}
+
+.activity-item:nth-child(even) .activity-image {
+  order: 0;
+}
+
+.activity-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  display: block;
+}
+
+.activity-image img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.35);
+}
+
+.activity-content h2 {
+  font-size: clamp(1.5rem, 6vw, 2.4rem);
+  margin-bottom: 1rem;
+  color: #f4d8b0;
+}
+
+.text-box {
+  background: #2a1a12;
+  padding: 1.5rem;
+  border-radius: 12px;
+  font-size: clamp(1rem, 3.5vw, 1.12rem);
+  line-height: 1.68;
+}
+
+/* ==========================================================================
+   Tablets (≥600px) - dos columnas en actividades
+   ========================================================================== */
+@media (min-width: 600px) {
+  .activity-item {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .activity-item:nth-child(even) .activity-image {
+    order: 1;
+  }
+
+  .activity-image img:hover {
+    transform: scale(1.04);
+  }
+}
+
+/* ==========================================================================
+   Tablets grandes / escritorio pequeño (≥900px)
+   ========================================================================== */
+@media (min-width: 900px) {
+  .actividades-section {
+    margin: 2rem auto;
+    padding: 3rem 2.5rem;
+  }
+
+  .activity-item {
+    gap: 3rem;
+    margin-bottom: 5rem;
+  }
+}
+
+/* ==========================================================================
+   Pantallas grandes (≥1200px) - espaciado extra
+   ========================================================================== */
+@media (min-width: 1200px) {
+  .actividades-section {
+    padding: 4rem 3.5rem;
+  }
+
+  .activity-item {
+    gap: 4rem;
+  }
+
+  .text-box {
+    padding: 2rem;
+  }
+}
+
+/* ==========================================================================
+   Preferencias del sistema
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  body {
+    background: #8c6845;
+  }
+  header {
+    background: #1e1209;
+  }
+  .actividades-section {
+    background: #4a2e1f;
+  }
+  .text-box {
+    background: #352218;
+  }
+}

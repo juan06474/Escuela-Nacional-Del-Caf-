@@ -1,0 +1,230 @@
+/* =========================
+   RESET GENERAL
+========================= */
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family: Helvetica, Arial, sans-serif;
+    background:#9e7a51;
+    color:#333;
+    line-height:1.4;
+}
+
+/* =========================
+   HEADER
+========================= */
+header{
+    background:#2c1a0f;
+    padding:20px 0;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 3px 10px rgba(0,0,0,.5);
+}
+
+.header-container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    max-width:1500px;
+    margin:auto;
+    flex-wrap:wrap;
+    gap:1.5rem;
+    padding:0 20px;
+}
+
+.logo{
+    height:clamp(50px,10vw,70px);
+    width:auto;
+    object-fit:contain;
+    filter:brightness(0) invert(1);
+}
+
+/* =========================
+   NAV
+========================= */
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:clamp(1rem,3vw,2.5rem);
+    flex-wrap:wrap;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:clamp(1rem,2.5vw,1.4rem);
+    padding:6px 8px;
+    white-space:nowrap;
+}
+
+nav ul li a:hover,
+nav ul li a.active{
+    border-bottom:2px solid #fff;
+}
+
+/* =========================
+   SECCIÓN PROGRAMAS
+========================= */
+.programas-section{
+    background:#3c2418;
+    color:white;
+    max-width:1200px;
+    margin:30px auto;
+    padding:40px 25px;
+    border-radius:80px;
+    box-shadow:0 4px 15px rgba(0,0,0,.2);
+}
+
+.programas-section h1{
+    text-align:center;
+    font-size:clamp(1.8rem,4vw,2.5rem);
+    margin-bottom:40px;
+}
+
+/* =========================
+   ITEMS
+========================= */
+.program-item{
+    display:flex;
+    align-items:center;
+    gap:30px;
+    margin-bottom:50px;
+    flex-wrap:wrap;
+}
+
+.program-item:nth-child(even){
+    flex-direction:row-reverse;
+}
+
+/* Imagen */
+.program-image{
+    flex:1 1 350px;
+}
+
+.program-image img{
+    width:100%;
+    height:auto;
+    border-radius:15px;
+    transition:.4s;
+}
+
+.program-image img:hover{
+    transform:scale(1.06);
+}
+
+/* Contenido */
+.program-content{
+    flex:1 1 350px;
+}
+
+.program-content h2{
+    font-size:clamp(1.4rem,3vw,2rem);
+    margin-bottom:15px;
+    color:#f4d8b0;
+}
+
+.text-box{
+    background:#2a1a12;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+    font-size:clamp(.9rem,2vw,1rem);
+    line-height:1.6;
+}
+
+/* Botón */
+.inscribe-btn{
+    display:inline-block;
+    background:#fff;
+    color:#3c2418;
+    padding:12px 30px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.inscribe-btn:hover{
+    background:#f4d8b0;
+    color:#2a1a12;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+/* -------- Tablets -------- */
+@media(max-width:992px){
+
+    .header-container{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    nav ul{
+        justify-content:center;
+    }
+
+}
+
+/* -------- Tablets pequeñas -------- */
+@media(max-width:768px){
+
+    .program-item{
+        flex-direction:column !important;
+        text-align:center;
+        gap:20px;
+    }
+
+    .program-image,
+    .program-content{
+        width:100%;
+    }
+
+}
+
+/* -------- Celulares -------- */
+@media(max-width:480px){
+
+    .logo{
+        height:55px;
+    }
+
+    .programas-section{
+        margin:20px 12px;
+        padding:25px 15px;
+    }
+
+    .text-box{
+        padding:14px;
+    }
+
+    .inscribe-btn{
+        padding:9px 18px;
+        font-size:.85rem;
+    }
+
+}
+
+/* -------- Pantallas grandes -------- */
+@media(min-width:1400px){
+
+    .programas-section{
+        max-width:1400px;
+        padding:50px 35px;
+    }
+
+    .program-content h2{
+        font-size:2.3rem;
+    }
+
+    .text-box{
+        font-size:1.1rem;
+    }
+
+}
